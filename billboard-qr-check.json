@@ -1,0 +1,138 @@
+{
+  "name": "Billboard QR code check",
+  "url": "https://adcorrector.com/qr-codes-on-billboards",
+  "publisher": "Ad Corrector",
+  "date": "2026-12-25",
+  "reuse": "Free with credit to Ad Corrector and a link to https://adcorrector.com/qr-codes-on-billboards",
+  "purpose": "Estimates whether a QR code on a billboard comes into scan range, and for how long. Directional planning estimate; it does not predict scans or campaign performance.",
+  "inputs": {
+    "who": {
+      "values": [
+        "driving",
+        "still"
+      ],
+      "meaning": "driving = people in moving traffic; still = people on foot, waiting or parked"
+    },
+    "speed": {
+      "unit": "mph",
+      "used_when": "who=driving"
+    },
+    "distance": {
+      "unit": "ft",
+      "meaning": "driving: lane to billboard, measured straight across; still: viewer to code"
+    },
+    "code": {
+      "unit": "ft",
+      "meaning": "QR code width without its blank margin"
+    },
+    "height": {
+      "unit": "ft",
+      "meaning": "height of the ad format"
+    },
+    "link": {
+      "optional": true,
+      "meaning": "web address stored in the code"
+    }
+  },
+  "constants": {
+    "scan_range_per_width": 10,
+    "feet_per_second_per_mph": 1.4667,
+    "reported_scan_time_seconds": [
+      1,
+      4
+    ],
+    "blank_margin_squares_each_side": 4
+  },
+  "formulas": {
+    "scan_range_ft": "10 * code",
+    "approach_in_range_ft": "sqrt(max(0, scan_range_ft^2 - distance^2))",
+    "seconds_in_range": "approach_in_range_ft / (speed * 5280 / 3600)",
+    "code_width_needed_ft_still": "distance / 10",
+    "code_width_needed_ft_driving_for_4_seconds": "sqrt(distance^2 + (4 * speed * 5280 / 3600)^2) / 10"
+  },
+  "verdict_rule": "driving: leave the QR code off, because a driver should not use a phone; use a short web address, a searchable brand name, or a direction. still: the code passes when scan_range_ft >= distance and the code plus its blank margin fits the ad height.",
+  "link_test": {
+    "date": "2026-12-25",
+    "method": "Software decoder (zxing-cpp), 200 tries per size, random tilt up to 8 degrees, mild perspective, blur and noise, medium error correction. Smallest code width in pixels read in at least 95% of tries at that size and all larger sizes tested.",
+    "results": [
+      {
+        "characters": 23,
+        "squares_per_side": 25,
+        "pixels": 46
+      },
+      {
+        "characters": 54,
+        "squares_per_side": 33,
+        "pixels": 62
+      },
+      {
+        "characters": 138,
+        "squares_per_side": 49,
+        "pixels": 92
+      }
+    ]
+  },
+  "worked_examples": [
+    {
+      "who": "driving",
+      "speed": 65,
+      "distance": 40,
+      "code": 3,
+      "scan_range_ft": 30,
+      "approach_in_range_ft": 0,
+      "seconds_in_range": 0.0
+    },
+    {
+      "who": "driving",
+      "speed": 65,
+      "distance": 40,
+      "code": 8,
+      "scan_range_ft": 80,
+      "approach_in_range_ft": 69.3,
+      "seconds_in_range": 0.73
+    },
+    {
+      "who": "driving",
+      "speed": 65,
+      "distance": 40,
+      "code": 14,
+      "scan_range_ft": 140,
+      "approach_in_range_ft": 134.2,
+      "seconds_in_range": 1.41
+    }
+  ],
+  "sources": [
+    {
+      "title": "OAAA position on QR codes in large format ads aimed at drivers (2022)",
+      "url": "https://oohtoday.com/steve-nicklin-the-use-of-certain-technologies-with-large-format-ooh-targeted-to-drivers/"
+    },
+    {
+      "title": "OAAA street screen QR code tips (2021)",
+      "url": "https://oaaa.org/blog-posts/the-qr-code-comeback-5-tips-for-out-of-home-designers/"
+    },
+    {
+      "title": "MUTCD 11th Edition, Section 2A.04 (2023)",
+      "url": "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/Chapter2a.pdf"
+    },
+    {
+      "title": "Trailer QR code tests, Billboard Insider (2025)",
+      "url": "https://billboardinsider.com/readers-say-qr-codes-a-bad-idea-on-roadside-billboards/"
+    },
+    {
+      "title": "YouGov outdoor ad actions (2026)",
+      "url": "https://yougov.com/en-us/articles/55200-ooh-effectiveness-americans-frequently-notice-out-of-home-advertising-many-act-on-what-they-see"
+    },
+    {
+      "title": "GHSA distracted driving laws",
+      "url": "https://www.ghsa.org/state-laws-issues/distracted-driving"
+    },
+    {
+      "title": "Cowan 2001",
+      "url": "https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/magical-number-4-in-shortterm-memory-a-reconsideration-of-mental-storage-capacity/44023F1147D4A1D44BDC0AD226838496"
+    },
+    {
+      "title": "Skurowski et al. 2022",
+      "url": "https://doi.org/10.3390/s22197230"
+    }
+  ]
+}
