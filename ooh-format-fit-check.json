@@ -1,0 +1,278 @@
+{
+  "name": "OOH Format Fit Check",
+  "url": "https://adcorrector.com/ooh-advertising-formats",
+  "publisher": "Ad Corrector",
+  "date": "2026-12-26",
+  "reuse": "Free with credit to Ad Corrector and a link to https://adcorrector.com/ooh-advertising-formats. Format sizes are from OAAA.",
+  "purpose": "Estimates how large a headline can be on an out-of-home format, how far away it can be read, and whether there is time to read it. Directional planning estimate. It does not predict recall, response or campaign performance.",
+  "inputs": {
+    "headline": "Up to 20 words",
+    "format": [
+      "large-bulletin",
+      "bulletin",
+      "junior-bulletin",
+      "poster",
+      "junior-poster",
+      "bus-shelter",
+      "urban-panel",
+      "bus-king",
+      "bus-queen",
+      "bus-bench"
+    ],
+    "who": "driving (moving traffic) or still (on foot, waiting or parked)",
+    "speed": "mph, used when who=driving",
+    "distance": "viewing distance in feet"
+  },
+  "formats": [
+    {
+      "id": "large-bulletin",
+      "name": "Large bulletin",
+      "h": 20,
+      "w": 60,
+      "who": "driving",
+      "speed": 65,
+      "distance": 600,
+      "size": "20 ft high × 60 ft wide"
+    },
+    {
+      "id": "bulletin",
+      "name": "Bulletin",
+      "h": 14,
+      "w": 48,
+      "who": "driving",
+      "speed": 65,
+      "distance": 600,
+      "size": "14 ft high × 48 ft wide",
+      "px": "1400 × 400 pixels"
+    },
+    {
+      "id": "junior-bulletin",
+      "name": "Junior bulletin",
+      "h": 10.5,
+      "w": 36,
+      "who": "driving",
+      "speed": 65,
+      "distance": 600,
+      "size": "10.5 ft high × 36 ft wide"
+    },
+    {
+      "id": "poster",
+      "name": "Poster (30-sheet)",
+      "h": 10.4167,
+      "w": 22.6667,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "10 ft 5 in high × 22 ft 8 in wide",
+      "px": "840 × 400 pixels"
+    },
+    {
+      "id": "junior-poster",
+      "name": "Junior poster",
+      "h": 5,
+      "w": 11,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "5 ft high × 11 ft wide"
+    },
+    {
+      "id": "bus-shelter",
+      "name": "Bus shelter",
+      "h": 5.5833,
+      "w": 3.8333,
+      "who": "still",
+      "speed": 0,
+      "distance": 100,
+      "size": "67 in high × 46 in wide"
+    },
+    {
+      "id": "urban-panel",
+      "name": "Urban panel",
+      "h": 2.5,
+      "w": 5.0,
+      "who": "still",
+      "speed": 0,
+      "distance": 100,
+      "size": "30 in high × 60 in wide"
+    },
+    {
+      "id": "bus-king",
+      "name": "Bus king",
+      "h": 2.5,
+      "w": 12.0,
+      "who": "driving",
+      "speed": 25,
+      "distance": 100,
+      "size": "30 in high × 144 in wide"
+    },
+    {
+      "id": "bus-queen",
+      "name": "Bus queen",
+      "h": 2.5,
+      "w": 7.3333,
+      "who": "driving",
+      "speed": 25,
+      "distance": 100,
+      "size": "30 in high × 88 in wide"
+    },
+    {
+      "id": "bus-bench",
+      "name": "Bus bench",
+      "h": 2.0,
+      "w": 6.0,
+      "who": "driving",
+      "speed": 25,
+      "distance": 100,
+      "size": "24 in high × 72 in wide"
+    }
+  ],
+  "constants": {
+    "width_used": 0.85,
+    "height_used": 0.6,
+    "line_spacing_em": 1.15,
+    "capital_height_em": 0.693,
+    "feet_per_inch_of_letter_height": 30,
+    "feet_per_second_per_mph": 1.4667,
+    "reading_seconds_per_word": 0.31,
+    "reading_seconds_base": 1.94,
+    "spare_seconds_for_fits": 2
+  },
+  "formulas": {
+    "readable_from_ft": "30 * largest_letter_height_in",
+    "time_in_view_s": "min(distance, readable_from_ft) / (speed * 5280 / 3600)",
+    "reading_time_s": "0.31 * words + 1.94",
+    "status_driving": "fits if time_in_view >= reading_time + 2; tight if time_in_view >= reading_time; otherwise too_long",
+    "status_still": "fits if readable_from_ft >= distance; otherwise too_small"
+  },
+  "worked_examples": [
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "large-bulletin",
+      "who": "driving",
+      "speed_mph": 65,
+      "distance_ft": 600,
+      "largest_letter_height_in": 43.4,
+      "readable_from_ft": 1302,
+      "time_in_view_s": 6.3,
+      "reading_time_s": 4.1
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "bulletin",
+      "who": "driving",
+      "speed_mph": 65,
+      "distance_ft": 600,
+      "largest_letter_height_in": 30.4,
+      "readable_from_ft": 911,
+      "time_in_view_s": 6.3,
+      "reading_time_s": 4.1
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "junior-bulletin",
+      "who": "driving",
+      "speed_mph": 65,
+      "distance_ft": 600,
+      "largest_letter_height_in": 22.8,
+      "readable_from_ft": 683,
+      "time_in_view_s": 6.3,
+      "reading_time_s": 4.1
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "poster",
+      "who": "driving",
+      "speed_mph": 35,
+      "distance_ft": 300,
+      "largest_letter_height_in": 20.4,
+      "readable_from_ft": 612,
+      "time_in_view_s": 5.8,
+      "reading_time_s": 4.1
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "junior-poster",
+      "who": "driving",
+      "speed_mph": 35,
+      "distance_ft": 300,
+      "largest_letter_height_in": 9.9,
+      "readable_from_ft": 297,
+      "time_in_view_s": 5.8,
+      "reading_time_s": 4.1
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "bus-shelter",
+      "who": "still",
+      "speed_mph": null,
+      "distance_ft": 100,
+      "largest_letter_height_in": 6.1,
+      "readable_from_ft": 182,
+      "time_in_view_s": null,
+      "reading_time_s": 4.1
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "urban-panel",
+      "who": "still",
+      "speed_mph": null,
+      "distance_ft": 100,
+      "largest_letter_height_in": 4.5,
+      "readable_from_ft": 135,
+      "time_in_view_s": null,
+      "reading_time_s": 4.1
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "bus-king",
+      "who": "driving",
+      "speed_mph": 25,
+      "distance_ft": 100,
+      "largest_letter_height_in": 5.6,
+      "readable_from_ft": 169,
+      "time_in_view_s": 2.7,
+      "reading_time_s": 4.1
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "bus-queen",
+      "who": "driving",
+      "speed_mph": 25,
+      "distance_ft": 100,
+      "largest_letter_height_in": 5.4,
+      "readable_from_ft": 163,
+      "time_in_view_s": 2.7,
+      "reading_time_s": 4.1
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "bus-bench",
+      "who": "driving",
+      "speed_mph": 25,
+      "distance_ft": 100,
+      "largest_letter_height_in": 4.3,
+      "readable_from_ft": 130,
+      "time_in_view_s": 2.7,
+      "reading_time_s": 4.1
+    }
+  ],
+  "sources": [
+    {
+      "title": "OAAA Standard OOH Media Formats",
+      "url": "https://www-archive.oaaa.org/Portals/0/Public%20PDFs/Standard%20OOH%20Media%20Formats.pdf"
+    },
+    {
+      "title": "OAAA OOH Print Production Specifications Cheat Sheet",
+      "url": "https://oaaa.org/wp-content/uploads/2022/09/OOH-Print-Production-Specifications-Cheat-Sheet.pdf"
+    },
+    {
+      "title": "OAAA Media Formats",
+      "url": "https://oaaa.org/resources/media-formats/"
+    },
+    {
+      "title": "FHWA-HRT-15-027, legibility testing",
+      "url": "https://www.fhwa.dot.gov/publications/research/safety/15027/004.cfm"
+    }
+  ]
+}
