@@ -1,0 +1,11 @@
+format,height_ft,width_ft,area_sq_ft,width_to_height,digital_pixels,viewer,start_speed_mph,start_distance_ft
+Large bulletin,20.00,60.00,1200.0,3.00,,moving traffic,65,600
+Bulletin,14.00,48.00,672.0,3.43,1400x400,moving traffic,65,600
+Junior bulletin,10.50,36.00,378.0,3.43,,moving traffic,65,600
+Poster (30-sheet),10.42,22.67,236.1,2.18,840x400,moving traffic,45,300
+Junior poster,5.00,11.00,55.0,2.20,,moving traffic,45,300
+Bus shelter,5.58,3.83,21.4,0.69,,on foot or waiting,,100
+Urban panel,2.50,5.00,12.5,2.00,,on foot or waiting,,100
+Bus king,2.50,12.00,30.0,4.80,,moving traffic,25,100
+Bus queen,2.50,7.33,18.3,2.93,,moving traffic,25,100
+Bus bench,2.00,6.00,12.0,3.00,,moving traffic,25,100
