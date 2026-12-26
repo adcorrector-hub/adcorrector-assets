@@ -1,0 +1,67 @@
+color_1,hex_1,color_2,hex_2,contrast_ratio,band,reaches_7_to_1
+Black,#000000,White,#FFFFFF,21.00,Highest,yes
+Black,#000000,Yellow,#FFFF00,19.56,Highest,yes
+White,#FFFFFF,Navy,#00205B,15.47,Highest,yes
+Yellow,#FFFF00,Navy,#00205B,14.40,Strong,yes
+Black,#000000,Light gray,#CCCCCC,13.08,Strong,yes
+Black,#000000,Sky blue,#66CCFF,11.65,Strong,yes
+White,#FFFFFF,Brown,#663300,10.30,Strong,yes
+Navy,#00205B,Light gray,#CCCCCC,9.63,Strong,yes
+Yellow,#FFFF00,Brown,#663300,9.59,Strong,yes
+White,#FFFFFF,Purple,#800080,9.42,Strong,yes
+Yellow,#FFFF00,Purple,#800080,8.77,Strong,yes
+White,#FFFFFF,Blue,#0000FF,8.59,Strong,yes
+Navy,#00205B,Sky blue,#66CCFF,8.58,Strong,yes
+Black,#000000,Orange,#FF8000,8.34,Strong,yes
+Yellow,#FFFF00,Blue,#0000FF,8.00,Strong,yes
+Brown,#663300,Light gray,#CCCCCC,6.41,Marginal,no
+Orange,#FF8000,Navy,#00205B,6.14,Marginal,no
+Black,#000000,Green,#00A000,6.03,Marginal,no
+Purple,#800080,Light gray,#CCCCCC,5.87,Marginal,no
+Brown,#663300,Sky blue,#66CCFF,5.71,Marginal,no
+Blue,#0000FF,Light gray,#CCCCCC,5.35,Marginal,no
+Black,#000000,Red,#FF0000,5.25,Marginal,no
+Purple,#800080,Sky blue,#66CCFF,5.22,Marginal,no
+Blue,#0000FF,Sky blue,#66CCFF,4.77,Marginal,no
+Green,#00A000,Navy,#00205B,4.44,Marginal,no
+Orange,#FF8000,Brown,#663300,4.09,Marginal,no
+White,#FFFFFF,Red,#FF0000,4.00,Marginal,no
+Red,#FF0000,Navy,#00205B,3.87,Marginal,no
+Orange,#FF8000,Purple,#800080,3.74,Marginal,no
+Yellow,#FFFF00,Red,#FF0000,3.72,Marginal,no
+White,#FFFFFF,Green,#00A000,3.48,Marginal,no
+Orange,#FF8000,Blue,#0000FF,3.41,Marginal,no
+Yellow,#FFFF00,Green,#00A000,3.24,Marginal,no
+Green,#00A000,Brown,#663300,2.96,Very low,no
+Green,#00A000,Purple,#800080,2.70,Very low,no
+Red,#FF0000,Brown,#663300,2.58,Very low,no
+White,#FFFFFF,Orange,#FF8000,2.52,Very low,no
+Red,#FF0000,Light gray,#CCCCCC,2.49,Very low,no
+Green,#00A000,Blue,#0000FF,2.47,Very low,no
+Black,#000000,Blue,#0000FF,2.44,Very low,no
+Red,#FF0000,Purple,#800080,2.36,Very low,no
+Yellow,#FFFF00,Orange,#FF8000,2.34,Very low,no
+Black,#000000,Purple,#800080,2.23,Very low,no
+Red,#FF0000,Sky blue,#66CCFF,2.22,Very low,no
+Green,#00A000,Light gray,#CCCCCC,2.17,Very low,no
+Red,#FF0000,Blue,#0000FF,2.15,Very low,no
+Black,#000000,Brown,#663300,2.04,Very low,no
+Green,#00A000,Sky blue,#66CCFF,1.93,Very low,no
+White,#FFFFFF,Sky blue,#66CCFF,1.80,Very low,no
+Blue,#0000FF,Navy,#00205B,1.80,Very low,no
+Yellow,#FFFF00,Sky blue,#66CCFF,1.68,Very low,no
+Navy,#00205B,Purple,#800080,1.64,Very low,no
+White,#FFFFFF,Light gray,#CCCCCC,1.61,Very low,no
+Orange,#FF8000,Red,#FF0000,1.59,Very low,no
+Orange,#FF8000,Light gray,#CCCCCC,1.57,Very low,no
+Navy,#00205B,Brown,#663300,1.50,Very low,no
+Yellow,#FFFF00,Light gray,#CCCCCC,1.50,Very low,no
+Orange,#FF8000,Sky blue,#66CCFF,1.40,Very low,no
+Orange,#FF8000,Green,#00A000,1.38,Very low,no
+Black,#000000,Navy,#00205B,1.36,Very low,no
+Blue,#0000FF,Brown,#663300,1.20,Very low,no
+Red,#FF0000,Green,#00A000,1.15,Very low,no
+Sky blue,#66CCFF,Light gray,#CCCCCC,1.12,Very low,no
+Blue,#0000FF,Purple,#800080,1.10,Very low,no
+Purple,#800080,Brown,#663300,1.09,Very low,no
+White,#FFFFFF,Yellow,#FFFF00,1.07,Very low,no

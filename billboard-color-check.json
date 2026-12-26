@@ -1,0 +1,75 @@
+{
+  "name": "Billboard Color Check",
+  "url": "https://adcorrector.com/best-colors-for-billboards",
+  "publisher": "Ad Corrector",
+  "date": "2026-12-26",
+  "reuse": "Free with credit to Ad Corrector and a link to https://adcorrector.com/best-colors-for-billboards",
+  "purpose": "Calculates the contrast ratio of a text color on a background color for a billboard. Directional guidance from screen colors. It does not predict recall, response or how a printed or lit billboard looks outdoors.",
+  "inputs": {
+    "text": "Text color, hex code (no # sign in a web address)",
+    "background": "Background color, hex code (no # sign in a web address)",
+    "palette": "Optional. Up to five hex codes separated by commas. Every pair is ranked, with black and white included."
+  },
+  "formulas": {
+    "channel": "c = value / 255; linear = c / 12.92 if c <= 0.04045, else ((c + 0.055) / 1.055) ^ 2.4",
+    "relative_luminance": "0.2126 * R + 0.7152 * G + 0.0722 * B",
+    "contrast_ratio": "(lighter + 0.05) / (darker + 0.05)"
+  },
+  "bands": {
+    "Very low": "below 3",
+    "Marginal": "3 to below 7",
+    "Strong": "7 to below 15",
+    "Highest": "15 and above"
+  },
+  "target": {
+    "ratio": 7,
+    "note": "Ad Corrector guidance for main billboard text. It matches the WCAG AAA level for web text and is not a billboard industry standard."
+  },
+  "suggestion_rule": "Keep hue and saturation (HSL) and move lightness in steps of 0.25% until the ratio reaches 7. If neither color can reach it alone, suggest a pair with white.",
+  "worked_examples": [
+    {
+      "text": "#000000",
+      "background": "#FFFF00",
+      "contrast_ratio": 19.56,
+      "band": "Highest"
+    },
+    {
+      "text": "#FFFFFF",
+      "background": "#00205B",
+      "contrast_ratio": 15.47,
+      "band": "Highest"
+    },
+    {
+      "text": "#FFFFFF",
+      "background": "#FF0000",
+      "contrast_ratio": 4.0,
+      "band": "Marginal"
+    },
+    {
+      "text": "#FFFFFF",
+      "background": "#B60000",
+      "contrast_ratio": 7.03,
+      "band": "Strong"
+    },
+    {
+      "text": "#FFFF00",
+      "background": "#FFFFFF",
+      "contrast_ratio": 1.07,
+      "band": "Very low"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.1 contrast ratio",
+      "url": "https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio"
+    },
+    {
+      "title": "MacNeill, 1965, Colors and Legibility",
+      "url": "https://apps.dtic.mil/sti/pdfs/AD0662772.pdf"
+    },
+    {
+      "title": "MedlinePlus Genetics, Color vision deficiency",
+      "url": "https://medlineplus.gov/genetics/condition/color-vision-deficiency/"
+    }
+  ]
+}
