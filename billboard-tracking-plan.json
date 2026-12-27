@@ -1,0 +1,178 @@
+{
+  "name": "Billboard Tracking Plan Builder and Results Reader",
+  "url": "https://adcorrector.com/how-to-track-billboard-results",
+  "publisher": "Ad Corrector",
+  "date": "2026-12-27",
+  "reuse": "Free with credit to Ad Corrector and a link to https://adcorrector.com/how-to-track-billboard-results.",
+  "purpose": "The plan builder turns a goal, a response method and campaign dates into a one-page tracking plan. The results reader compares weekly averages. Neither predicts results or proves what caused a change.",
+  "plan_inputs": {
+    "name": "campaign or business name",
+    "location": "billboard location",
+    "goal": [
+      "web",
+      "calls",
+      "offers",
+      "visits",
+      "brand",
+      "sales"
+    ],
+    "signal": "address (short web address), qr, code (offer code), phone, or name (brand name only)",
+    "detail": "the web address, offer code or phone number on the billboard",
+    "page": "web page to send people to, used with address or qr",
+    "version": [
+      "printed",
+      "digital"
+    ],
+    "who": "driving (moving traffic) or still (on foot, waiting or stopped)",
+    "start": "YYYY-MM-DD",
+    "end": "YYYY-MM-DD",
+    "cycle": "how long customers take to decide: same (1 day), week (7), month (30), quarter (90)",
+    "compare": "a similar area without the billboard",
+    "other": "other marketing running at the same time"
+  },
+  "plan_rules": {
+    "before_weeks": "campaign days / 7, rounded up, minimum 4, maximum 13 (Ad Corrector planning rule)",
+    "before_period": "the before_weeks that end the day before the start date",
+    "same_dates_last_year": "start and end minus 364 days",
+    "wait_days": "the larger of 14 and the cycle in days",
+    "read_results_on": "end date + wait_days + 1",
+    "tagged_link": "utm_source=billboard, utm_medium=outdoor, utm_campaign=name, utm_content=location, in lowercase with underscores. Existing utm tags are replaced and other parameters are kept.",
+    "goal_and_signal": "web needs address, qr or name; calls needs phone; offers needs code; other goals accept any signal",
+    "qr_and_driving": "returns status fix, because a driver should never scan a code"
+  },
+  "plan_status": {
+    "empty": "nothing entered yet",
+    "open": "something is still to be decided",
+    "fix": "the dates, goal and response, or QR code need a change",
+    "ready": "complete"
+  },
+  "results_inputs": {
+    "before": "average week before",
+    "during": "average week during",
+    "highest": "highest single week before, optional",
+    "compare_before": "similar area, average week before, optional",
+    "compare_during": "similar area, average week during, optional"
+  },
+  "results_rules": {
+    "change_percent": "(during - before) / before * 100",
+    "expected_without_billboard": "before * compare_during / compare_before",
+    "lift_percent": "(during - expected) / expected * 100",
+    "status": "no_gain if there is no increase; normal_range if there is no similar area and during is not above the highest week before; otherwise gain"
+  },
+  "worked_examples": [
+    {
+      "plan": {
+        "start": "2027-03-01",
+        "end": "2027-04-25",
+        "cycle": "week"
+      },
+      "result": {
+        "before_from": "2027-01-04",
+        "before_to": "2027-02-28",
+        "last_year_from": "2026-03-02",
+        "last_year_to": "2026-04-26",
+        "wait_until": "2027-05-09",
+        "read_results_on": "2027-05-10"
+      }
+    },
+    {
+      "results": {
+        "before": 200,
+        "during": 260,
+        "compare_before": 180,
+        "compare_during": 189
+      },
+      "result": {
+        "change_percent": 30,
+        "expected_without_billboard": 210,
+        "lift_percent": 23.8
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Digital Out-Of-Home Measurement Guide (IAB)",
+      "url": "https://www.iab.com/wp-content/uploads/2025/07/IAB_DOOH_Measurement_Guide_July_2025.pdf"
+    },
+    {
+      "title": "Digital Out of Home: A Primer, Section 5, Measuring Success",
+      "url": "https://aws.oaaa.org/Portals/0/Public%20PDFs/Marketing/DOOHMeasuringSuccess.pdf"
+    },
+    {
+      "title": "Geopath Media Measurement Methodology",
+      "url": "https://geopath.atlassian.net/wiki/spaces/GEOP/pages/2323447855/Geopath+High-Level+Media+Measurement+Process"
+    },
+    {
+      "title": "Implementation of geo testing (Google Meridian GeoX)",
+      "url": "https://developers.google.com/meridian/geox/implementation-of-geo-testing"
+    },
+    {
+      "title": "Measuring Ad Effectiveness Using Geo Experiments",
+      "url": "https://research.google/pubs/measuring-ad-effectiveness-using-geo-experiments/"
+    },
+    {
+      "title": "Estimating Ad Effectiveness using Geo Experiments in a Time-Based Regression Framework",
+      "url": "https://research.google/pubs/estimating-ad-effectiveness-using-geo-experiments-in-a-time-based-regression-framework/"
+    },
+    {
+      "title": "Understand (direct) / (none) traffic (Google Analytics Help)",
+      "url": "https://support.google.com/analytics/answer/15258820"
+    },
+    {
+      "title": "UTM parameters (Google Analytics Help)",
+      "url": "https://support.google.com/analytics/answer/10917952"
+    },
+    {
+      "title": "Why incrementality is the only metric that proves marketing's real impact (Search Engine Land)",
+      "url": "https://searchengineland.com/why-incrementality-is-the-only-metric-that-proves-marketings-real-impact-463439"
+    },
+    {
+      "title": "FAQ on incrementality (eMarketer)",
+      "url": "https://www.emarketer.com/content/faq-on-incrementality-how-prove-your-ads-actually-work-2026"
+    },
+    {
+      "title": "Ad Corrector methodology",
+      "url": "https://adcorrector.com/methodology"
+    },
+    {
+      "title": "Ad Corrector Scientific Foundations",
+      "url": "https://adcorrector.com/scientific-foundations"
+    },
+    {
+      "title": "MRC Publishes Final Out-of-Home Measurement Standards (Billboard Insider)",
+      "url": "https://billboardinsider.com/mrc-publishes-final-out-of-home-standards/"
+    },
+    {
+      "title": "OOH Industry Advances Effort to Modernize Audience Measurement (OAAA)",
+      "url": "https://oaaa.org/news/ooh-industry-advances-effort-to-modernize-audience-measurement-and-selects-ipsos-for-pilot-program/"
+    },
+    {
+      "title": "Why DOOH deserves a more consistent role in omnichannel planning (IAB, October 2026)",
+      "url": "https://www.iab.com/wp-content/uploads/2026/10/IAB_Commerce_Getting_Digital_Out_of_Home_on_Media_Plan_October_2026.pdf"
+    },
+    {
+      "title": "2026 Planning Dataset to Become Default on November 12 (Geopath)",
+      "url": "https://blog.geopath.org/2026/10/19/2026-planning-dataset-to-become-default-on-november-12/"
+    },
+    {
+      "title": "Keeping up with California: What Evolving Privacy Laws Mean for OOH (Billboard Insider)",
+      "url": "https://billboardinsider.com/keeping-up-with-california-what-evolving-privacy-laws-mean-for-ooh/"
+    },
+    {
+      "title": "Standard OOH Business Practices (OAAA)",
+      "url": "https://oaaa.org/wp-content/uploads/2022/09/OAAA-Standard-OOH-Business-Practices.pdf"
+    },
+    {
+      "title": "Default channel group (Google Analytics Help)",
+      "url": "https://support.google.com/analytics/answer/9756891"
+    },
+    {
+      "title": "Performance report (Google Search Console Help)",
+      "url": "https://support.google.com/webmasters/answer/7576553"
+    },
+    {
+      "title": "Business Profile performance metrics (Google Business Profile Help)",
+      "url": "https://support.google.com/business/answer/9918094"
+    }
+  ]
+}
