@@ -1,0 +1,240 @@
+{
+  "name": "Billboard Brief Builder",
+  "url": "https://adcorrector.com/how-to-create-a-billboard",
+  "publisher": "Ad Corrector",
+  "date": "2026-12-27",
+  "reuse": "Free with credit to Ad Corrector and a link to https://adcorrector.com/how-to-create-a-billboard. Format sizes and file setup are from OAAA.",
+  "purpose": "Turns a message, audience and action into a one-page billboard brief. Word limit, letter height and timing are planning estimates. It does not write the message and does not predict campaign results.",
+  "inputs": {
+    "message": "the headline",
+    "brand": "brand or business name",
+    "audience": "who will see it",
+    "action": [
+      "remember",
+      "visit",
+      "turn",
+      "web",
+      "call",
+      "scan"
+    ],
+    "detail": "the exit, address, web address or phone number",
+    "include": "logo, colors, photo or legal line",
+    "format": [
+      "large-bulletin",
+      "bulletin",
+      "junior-bulletin",
+      "poster",
+      "junior-poster",
+      "bus-shelter",
+      "urban-panel",
+      "bus-king",
+      "bus-queen",
+      "bus-bench"
+    ],
+    "version": [
+      "printed",
+      "digital"
+    ],
+    "who": "driving (moving traffic) or still (on foot, waiting or stopped)",
+    "speed": "mph, used when who=driving",
+    "distance": "viewing distance in feet",
+    "live": "go-live date, YYYY-MM-DD"
+  },
+  "formats": [
+    {
+      "id": "large-bulletin",
+      "name": "Large bulletin",
+      "h": 20,
+      "w": 60,
+      "who": "driving",
+      "speed": 65,
+      "distance": 600,
+      "size": "20 ft high × 60 ft wide",
+      "file": "10.5 × 30.5 in, ½ in = 1 ft, 432 to 480 ppi"
+    },
+    {
+      "id": "bulletin",
+      "name": "Bulletin",
+      "h": 14,
+      "w": 48,
+      "who": "driving",
+      "speed": 65,
+      "distance": 600,
+      "size": "14 ft high × 48 ft wide",
+      "px": "1400 × 400 pixels",
+      "file": "15 × 49 in, 1 in = 1 ft, 216 to 240 ppi"
+    },
+    {
+      "id": "junior-bulletin",
+      "name": "Junior bulletin",
+      "h": 10.5,
+      "w": 36,
+      "who": "driving",
+      "speed": 65,
+      "distance": 600,
+      "size": "10.5 ft high × 36 ft wide",
+      "file": "11.5 × 37 in, 1 in = 1 ft, 216 to 240 ppi"
+    },
+    {
+      "id": "poster",
+      "name": "Poster (30-sheet)",
+      "h": 10.4167,
+      "w": 22.6667,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "10 ft 5 in high × 22 ft 8 in wide",
+      "px": "840 × 400 pixels",
+      "file": "12.5 × 27.2 in, 1/10 scale, 180 to 200 ppi"
+    },
+    {
+      "id": "junior-poster",
+      "name": "Junior poster",
+      "h": 5,
+      "w": 11,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "5 ft high × 11 ft wide"
+    },
+    {
+      "id": "bus-shelter",
+      "name": "Bus shelter",
+      "h": 5.5833,
+      "w": 3.8333,
+      "who": "still",
+      "speed": 0,
+      "distance": 100,
+      "size": "67 in high × 46 in wide",
+      "file": "34.25 × 23.75 in, 1/2 scale, 160 to 200 ppi"
+    },
+    {
+      "id": "urban-panel",
+      "name": "Urban panel",
+      "h": 2.5,
+      "w": 5.0,
+      "who": "still",
+      "speed": 0,
+      "distance": 100,
+      "size": "30 in high × 60 in wide",
+      "file": "15 × 30 in, 1/2 scale, 160 to 200 ppi"
+    },
+    {
+      "id": "bus-king",
+      "name": "Bus king",
+      "h": 2.5,
+      "w": 12.0,
+      "who": "driving",
+      "speed": 25,
+      "distance": 100,
+      "size": "30 in high × 144 in wide",
+      "file": "7.5 × 36 in, 1/4 scale, 320 to 400 ppi"
+    },
+    {
+      "id": "bus-queen",
+      "name": "Bus queen",
+      "h": 2.5,
+      "w": 7.3333,
+      "who": "driving",
+      "speed": 25,
+      "distance": 100,
+      "size": "30 in high × 88 in wide",
+      "file": "15 × 44 in, 1/2 scale, 160 to 200 ppi"
+    },
+    {
+      "id": "bus-bench",
+      "name": "Bus bench",
+      "h": 2.0,
+      "w": 6.0,
+      "who": "driving",
+      "speed": 25,
+      "distance": 100,
+      "size": "24 in high × 72 in wide"
+    }
+  ],
+  "rules": {
+    "word_count": "headline words, plus the words in detail when who=driving, the action is not scan, and the headline does not already contain them",
+    "time_in_view_s": "distance / (speed * 5280 / 3600)",
+    "words_that_fit": "floor((time_in_view_s - 1.94) / 0.31)",
+    "words_with_2_seconds_to_spare": "floor((time_in_view_s - 3.94) / 0.31)",
+    "word_limit": "who=driving: the lower of 7 and words_with_2_seconds_to_spare, or words_that_fit when that is 0. who=still: 7",
+    "smallest_letter_height_in": "distance / 30",
+    "reading_time_s": "0.31 * words + 1.94",
+    "poster_due_date": "10 working days before the go-live date, skipping weekends. Printed posters only"
+  },
+  "status": {
+    "empty": "nothing entered yet",
+    "open": "something is still to be decided",
+    "cut": "more words than the limit",
+    "change": "a QR code aimed at drivers",
+    "ready": "one message, a clear action and a word count within the limit"
+  },
+  "worked_examples": [
+    {
+      "input": {
+        "message": "Fresh Coffee at Exit 12",
+        "action": "turn",
+        "detail": "Exit 12",
+        "format": "bulletin"
+      },
+      "word_count": 5,
+      "word_limit": 7,
+      "smallest_letter_height_in": 20.0,
+      "time_in_view_s": 6.3
+    },
+    {
+      "input": {
+        "message": "Fresh Coffee at Exit 12",
+        "action": "turn",
+        "detail": "Exit 12",
+        "format": "poster"
+      },
+      "word_count": 5,
+      "word_limit": 6,
+      "smallest_letter_height_in": 10.0,
+      "time_in_view_s": 5.8
+    },
+    {
+      "input": {
+        "message": "Fresh Coffee at Exit 12",
+        "action": "turn",
+        "detail": "Exit 12",
+        "format": "bus-king"
+      },
+      "word_count": 5,
+      "word_limit": 2,
+      "smallest_letter_height_in": 3.3,
+      "time_in_view_s": 2.7
+    },
+    {
+      "input": {
+        "message": "Fresh Coffee at Exit 12",
+        "action": "turn",
+        "detail": "Exit 12",
+        "format": "bus-shelter"
+      },
+      "word_count": 5,
+      "word_limit": 7,
+      "smallest_letter_height_in": 3.3,
+      "time_in_view_s": null
+    }
+  ],
+  "sources": [
+    {
+      "title": "OAAA Print Production Specifications Cheat Sheet",
+      "url": "https://oaaa.org/wp-content/uploads/2022/09/OOH-Print-Production-Specifications-Cheat-Sheet.pdf"
+    },
+    {
+      "title": "OAAA Posters",
+      "url": "https://oaaa.org/resources/posters/"
+    },
+    {
+      "title": "OAAA Standard OOH Business Practices",
+      "url": "https://oaaa.org/wp-content/uploads/2022/09/OAAA-Standard-OOH-Business-Practices.pdf"
+    },
+    {
+      "title": "Lamar Advertising Design Tips",
+      "url": "https://lamar.com/en/advertising-resources/design-tips"
+    }
+  ]
+}
