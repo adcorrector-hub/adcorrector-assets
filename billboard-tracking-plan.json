@@ -57,6 +57,7 @@
     "change_percent": "(during - before) / before * 100",
     "expected_without_billboard": "before * compare_during / compare_before",
     "lift_percent": "(during - expected) / expected * 100",
+    "invalid_optional_numbers": "an optional number that cannot be used is left out and explained in check_these; the main result still shows",
     "status": "no_gain if there is no increase; normal_range if there is no similar area and during is not above the highest week before; otherwise gain"
   },
   "worked_examples": [
