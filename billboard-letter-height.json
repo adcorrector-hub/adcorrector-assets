@@ -2,9 +2,9 @@
   "name": "Billboard Letter Height Calculator",
   "url": "https://adcorrector.com/billboard-letter-height",
   "publisher": "Ad Corrector",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "reuse": "Free with credit to Ad Corrector and a link to https://adcorrector.com/billboard-letter-height. US format sizes are from OAAA.",
-  "purpose": "Finds the capital letter height a billboard needs for a viewing distance, or how far away letters of a given height can be read. Directional planning estimate based on sign research. It does not predict recall, response or campaign performance.",
+  "purpose": "Finds the capital letter height a billboard or screen needs for a viewing distance, or how far away letters of a given height can be read. Directional planning estimate based on sign and display research. It does not predict recall, response or campaign performance.",
   "inputs": {
     "find": "size (letter height for a distance) or distance (how far a letter height can be read)",
     "format": [
@@ -30,18 +30,27 @@
       "fr-2m2",
       "digital-bulletin",
       "digital-poster",
+      "mall-display",
+      "subway-platform",
+      "subway-entrance",
+      "airport-screen",
+      "store-screen",
+      "your-screen",
       "custom"
     ],
     "distance": "viewing distance in feet, or meters when units=metric; used when find=size",
     "height": "capital letter height in inches, or cm when units=metric; used when find=distance",
-    "who": "driving (moving traffic) or still (on foot, waiting or stopped)",
+    "who": "driving (moving traffic), walking (walking past) or still (waiting or stopped)",
     "speed": "mph, or km/h when units=metric; used when who=driving",
     "case": "mixed or caps",
     "text": "headline to preview, up to 20 words",
     "units": "imperial or metric",
     "high": "height for format=custom, in feet or meters",
     "wide": "width for format=custom, in feet or meters",
-    "px": "file height in pixels, for digital and custom formats"
+    "px": "file height in pixels, for digital, screen and custom formats",
+    "screen": "screen size in inches, corner to corner, for screen formats",
+    "shape": "vertical or horizontal, for screen formats",
+    "ad": "how long the ad shows in seconds, for screen formats"
   },
   "formats": [
     {
@@ -265,6 +274,72 @@
       "distance": 300,
       "size": "10 ft 5 in high × 22 ft 8 in wide, 840 × 400 pixels",
       "px": 400
+    },
+    {
+      "id": "mall-display",
+      "name": "Mall display (backlit)",
+      "h": 5.8333,
+      "w": 4,
+      "who": "walking",
+      "speed": 0,
+      "distance": 40,
+      "size": "70 in high × 48 in wide",
+      "fpi": 14
+    },
+    {
+      "id": "subway-platform",
+      "name": "Subway platform screen",
+      "screen": 65,
+      "shape": "vertical",
+      "ad": 15,
+      "who": "still",
+      "speed": 0,
+      "distance": 20,
+      "fpi": 14
+    },
+    {
+      "id": "subway-entrance",
+      "name": "Subway entrance screen",
+      "screen": 65,
+      "shape": "horizontal",
+      "ad": 8,
+      "who": "walking",
+      "speed": 0,
+      "distance": 50,
+      "fpi": 14
+    },
+    {
+      "id": "airport-screen",
+      "name": "Airport screen",
+      "screen": 65,
+      "shape": "vertical",
+      "ad": 10,
+      "who": "walking",
+      "speed": 0,
+      "distance": 40,
+      "fpi": 14
+    },
+    {
+      "id": "store-screen",
+      "name": "Store screen",
+      "screen": 32,
+      "shape": "horizontal",
+      "ad": 15,
+      "who": "walking",
+      "speed": 0,
+      "distance": 15,
+      "fpi": 14
+    },
+    {
+      "id": "your-screen",
+      "name": "Your own screen",
+      "screen": 55,
+      "shape": "vertical",
+      "ad": 10,
+      "who": "walking",
+      "speed": 0,
+      "distance": 30,
+      "fpi": 14
     }
   ],
   "constants": {
@@ -278,16 +353,22 @@
     "capital_height_em": 0.693,
     "feet_per_second_per_mph": 1.4667,
     "reading_seconds_per_word": 0.31,
-    "reading_seconds_base": 1.94
+    "reading_seconds_base": 1.94,
+    "screens_planning_feet_per_inch": 14,
+    "screens_harder_conditions_feet_per_inch": 10,
+    "screens_smallest_size_feet_per_inch": 18,
+    "walking_speed_ft_per_second": 3.5
   },
   "formulas": {
-    "letter_height_in": "distance_ft / 30, times 1.15 for all capitals",
-    "readable_from_ft": "letter_height_in * 30, divided by 1.15 for all capitals",
+    "letter_height_in": "distance_ft / 30, or / 14 for screens and mall displays, times 1.15 for all capitals",
+    "readable_from_ft": "letter_height_in * 30, or * 14 for screens and mall displays, divided by 1.15 for all capitals",
     "share_of_height_percent": "letter_height_in / (format height in feet * 12) * 100",
     "lines_that_fit": "floor(0.6 * format height in feet / (1.15 * letter_height_in / 12 / 0.693))",
     "letter_height_px": "share of height * file height in pixels",
-    "time_in_view_s": "readable_from_ft / (speed_mph * 5280 / 3600)",
-    "reading_time_s": "0.31 * words + 1.94"
+    "time_in_view_s": "readable_from_ft / speed in ft per second (driving: speed_mph * 5280 / 3600; walking: 3.5); on a screen, the shorter of that and the ad length; on a screen with people standing still, the ad length",
+    "reading_time_s": "0.31 * words + 1.94",
+    "screen_long_side_ft": "screen * 16 / sqrt(337) / 12",
+    "screen_short_side_ft": "screen * 9 / sqrt(337) / 12"
   },
   "worked_examples": [
     {
@@ -349,6 +430,98 @@
       "readable_from_ft": 540,
       "share_of_height_percent": 14.4,
       "lines_that_fit": 2
+    },
+    {
+      "find": "size",
+      "format": "mall-display",
+      "case": "mixed",
+      "who": "walking",
+      "distance_ft": 40,
+      "letter_height_in": 2.9,
+      "readable_from_ft": 40,
+      "share_of_height_percent": 4.1,
+      "lines_that_fit": 8,
+      "time_in_view_s": 11.4
+    },
+    {
+      "find": "size",
+      "format": "subway-platform",
+      "case": "mixed",
+      "who": "still",
+      "distance_ft": 20,
+      "screen_size_in": 65,
+      "screen_shape": "vertical",
+      "ad_length_s": 15,
+      "letter_height_in": 1.4,
+      "readable_from_ft": 20,
+      "share_of_height_percent": 2.5,
+      "lines_that_fit": 14,
+      "letter_height_px": 48,
+      "time_in_view_s": 15
+    },
+    {
+      "find": "size",
+      "format": "subway-entrance",
+      "case": "mixed",
+      "who": "walking",
+      "distance_ft": 50,
+      "screen_size_in": 65,
+      "screen_shape": "horizontal",
+      "ad_length_s": 8,
+      "letter_height_in": 3.6,
+      "readable_from_ft": 50,
+      "share_of_height_percent": 11.2,
+      "lines_that_fit": 3,
+      "letter_height_px": 121,
+      "time_in_view_s": 8
+    },
+    {
+      "find": "size",
+      "format": "airport-screen",
+      "case": "mixed",
+      "who": "walking",
+      "distance_ft": 40,
+      "screen_size_in": 65,
+      "screen_shape": "vertical",
+      "ad_length_s": 10,
+      "letter_height_in": 2.9,
+      "readable_from_ft": 40,
+      "share_of_height_percent": 5,
+      "lines_that_fit": 7,
+      "letter_height_px": 97,
+      "time_in_view_s": 10
+    },
+    {
+      "find": "size",
+      "format": "store-screen",
+      "case": "mixed",
+      "who": "walking",
+      "distance_ft": 15,
+      "screen_size_in": 32,
+      "screen_shape": "horizontal",
+      "ad_length_s": 15,
+      "letter_height_in": 1.1,
+      "readable_from_ft": 15,
+      "share_of_height_percent": 6.8,
+      "lines_that_fit": 5,
+      "letter_height_px": 74,
+      "time_in_view_s": 4.3
+    },
+    {
+      "find": "size",
+      "format": "your-screen",
+      "case": "mixed",
+      "who": "walking",
+      "distance_ft": 30,
+      "screen_size_in": 55,
+      "screen_shape": "vertical",
+      "ad_length_s": 10,
+      "letter_height_in": 2.1,
+      "readable_from_ft": 30,
+      "share_of_height_percent": 4.5,
+      "lines_that_fit": 8,
+      "letter_height_px": 86,
+      "time_in_view_s": 8.6
     }
   ],
   "sources": [
@@ -367,6 +540,23 @@
     {
       "title": "OAAA Media Formats",
       "url": "https://oaaa.org/resources/media-formats/"
+    },
+    {
+      "title": "FAA Human Factors Design Standard (HF-STD-001B)",
+      "url": "https://hf.tc.faa.gov/publications/2016-12-human-factors-design-standard/full_text.pdf"
+    },
+    {
+      "title": "MUTCD 11th Edition, Section 4I.06, walking speed",
+      "url": "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part4.pdf"
+    },
+    {
+      "title": "Published screen sizes and ad lengths, with sources",
+      "url": "https://adcorrector-hub.github.io/adcorrector-assets/ooh-screen-sizes.csv"
     }
+  ],
+  "notes": [
+    "Screens and mall displays use the FAA preferred character size of 20 to 22 minutes of arc, written for work displays and applied here to ads as a planning guide.",
+    "Starting speeds, distances and the store screen ad length are planning assumptions.",
+    "Screen results assume people see the ad from its first second."
   ]
 }
