@@ -1,0 +1,372 @@
+{
+  "name": "Billboard Letter Height Calculator",
+  "url": "https://adcorrector.com/billboard-letter-height",
+  "publisher": "Ad Corrector",
+  "date": "2026-12-27",
+  "reuse": "Free with credit to Ad Corrector and a link to https://adcorrector.com/billboard-letter-height. US format sizes are from OAAA.",
+  "purpose": "Finds the capital letter height a billboard needs for a viewing distance, or how far away letters of a given height can be read. Directional planning estimate based on sign research. It does not predict recall, response or campaign performance.",
+  "inputs": {
+    "find": "size (letter height for a distance) or distance (how far a letter height can be read)",
+    "format": [
+      "large-bulletin",
+      "bulletin",
+      "junior-bulletin",
+      "poster",
+      "junior-poster",
+      "bus-shelter",
+      "urban-panel",
+      "bus-king",
+      "bus-queen",
+      "bus-bench",
+      "uk-96-sheet",
+      "uk-48-sheet",
+      "uk-32-sheet",
+      "uk-16-sheet",
+      "uk-6-sheet",
+      "de-18-1",
+      "de-city-light",
+      "fr-4x3",
+      "fr-8m2",
+      "fr-2m2",
+      "digital-bulletin",
+      "digital-poster",
+      "custom"
+    ],
+    "distance": "viewing distance in feet, or meters when units=metric; used when find=size",
+    "height": "capital letter height in inches, or cm when units=metric; used when find=distance",
+    "who": "driving (moving traffic) or still (on foot, waiting or stopped)",
+    "speed": "mph, or km/h when units=metric; used when who=driving",
+    "case": "mixed or caps",
+    "text": "headline to preview, up to 20 words",
+    "units": "imperial or metric",
+    "high": "height for format=custom, in feet or meters",
+    "wide": "width for format=custom, in feet or meters",
+    "px": "file height in pixels, for digital and custom formats"
+  },
+  "formats": [
+    {
+      "id": "large-bulletin",
+      "name": "Large bulletin",
+      "h": 20,
+      "w": 60,
+      "who": "driving",
+      "speed": 65,
+      "distance": 600,
+      "size": "20 ft high × 60 ft wide"
+    },
+    {
+      "id": "bulletin",
+      "name": "Bulletin",
+      "h": 14,
+      "w": 48,
+      "who": "driving",
+      "speed": 65,
+      "distance": 600,
+      "size": "14 ft high × 48 ft wide"
+    },
+    {
+      "id": "junior-bulletin",
+      "name": "Junior bulletin",
+      "h": 10.5,
+      "w": 36,
+      "who": "driving",
+      "speed": 65,
+      "distance": 600,
+      "size": "10.5 ft high × 36 ft wide"
+    },
+    {
+      "id": "poster",
+      "name": "Poster (30-sheet)",
+      "h": 10.4167,
+      "w": 22.6667,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "10 ft 5 in high × 22 ft 8 in wide"
+    },
+    {
+      "id": "junior-poster",
+      "name": "Junior poster",
+      "h": 5,
+      "w": 11,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "5 ft high × 11 ft wide"
+    },
+    {
+      "id": "bus-shelter",
+      "name": "Bus shelter",
+      "h": 5.5833,
+      "w": 3.8333,
+      "who": "still",
+      "speed": 0,
+      "distance": 100,
+      "size": "67 in high × 46 in wide"
+    },
+    {
+      "id": "urban-panel",
+      "name": "Urban panel",
+      "h": 2.5,
+      "w": 5.0,
+      "who": "still",
+      "speed": 0,
+      "distance": 100,
+      "size": "30 in high × 60 in wide"
+    },
+    {
+      "id": "bus-king",
+      "name": "Bus king",
+      "h": 2.5,
+      "w": 12.0,
+      "who": "driving",
+      "speed": 25,
+      "distance": 100,
+      "size": "30 in high × 144 in wide"
+    },
+    {
+      "id": "bus-queen",
+      "name": "Bus queen",
+      "h": 2.5,
+      "w": 7.3333,
+      "who": "driving",
+      "speed": 25,
+      "distance": 100,
+      "size": "30 in high × 88 in wide"
+    },
+    {
+      "id": "bus-bench",
+      "name": "Bus bench",
+      "h": 2.0,
+      "w": 6.0,
+      "who": "driving",
+      "speed": 25,
+      "distance": 100,
+      "size": "24 in high × 72 in wide"
+    },
+    {
+      "id": "uk-96-sheet",
+      "name": "96-sheet",
+      "h": 10.0066,
+      "w": 39.9934,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "3.05 m high × 12.19 m wide"
+    },
+    {
+      "id": "uk-48-sheet",
+      "name": "48-sheet",
+      "h": 10.0066,
+      "w": 20.0131,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "3.05 m high × 6.10 m wide"
+    },
+    {
+      "id": "uk-32-sheet",
+      "name": "32-sheet",
+      "h": 10.0066,
+      "w": 13.3202,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "3.05 m high × 4.06 m wide"
+    },
+    {
+      "id": "uk-16-sheet",
+      "name": "16-sheet",
+      "h": 10.0066,
+      "w": 6.6601,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "3.05 m high × 2.03 m wide"
+    },
+    {
+      "id": "uk-6-sheet",
+      "name": "6-sheet",
+      "h": 5.9055,
+      "w": 3.937,
+      "who": "still",
+      "speed": 0,
+      "distance": 100,
+      "size": "1.8 m high × 1.2 m wide"
+    },
+    {
+      "id": "de-18-1",
+      "name": "Großfläche 18/1",
+      "h": 8.2677,
+      "w": 11.6798,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "2.52 m high × 3.56 m wide"
+    },
+    {
+      "id": "de-city-light",
+      "name": "City-Light-Poster 4/1",
+      "h": 5.7415,
+      "w": 3.8878,
+      "who": "still",
+      "speed": 0,
+      "distance": 100,
+      "size": "1.75 m high × 1.185 m wide"
+    },
+    {
+      "id": "fr-4x3",
+      "name": "4x3, 12 m²",
+      "h": 9.8425,
+      "w": 13.1234,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "3 m high × 4 m wide"
+    },
+    {
+      "id": "fr-8m2",
+      "name": "8 m²",
+      "h": 7.874,
+      "w": 10.4987,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "2.4 m high × 3.2 m wide"
+    },
+    {
+      "id": "fr-2m2",
+      "name": "2 m² shelter",
+      "h": 5.7743,
+      "w": 3.937,
+      "who": "still",
+      "speed": 0,
+      "distance": 100,
+      "size": "1.76 m high × 1.2 m wide"
+    },
+    {
+      "id": "digital-bulletin",
+      "name": "Digital bulletin",
+      "h": 14,
+      "w": 48,
+      "who": "driving",
+      "speed": 65,
+      "distance": 600,
+      "size": "14 ft high × 48 ft wide, 1400 × 400 pixels",
+      "px": 400
+    },
+    {
+      "id": "digital-poster",
+      "name": "Digital poster",
+      "h": 10.4167,
+      "w": 22.6667,
+      "who": "driving",
+      "speed": 35,
+      "distance": 300,
+      "size": "10 ft 5 in high × 22 ft 8 in wide, 840 × 400 pixels",
+      "px": 400
+    }
+  ],
+  "constants": {
+    "planning_feet_per_inch": 30,
+    "harder_conditions_feet_per_inch": 20,
+    "best_case_feet_per_inch": 40,
+    "all_capitals_factor": 1.15,
+    "width_used": 0.85,
+    "height_used": 0.6,
+    "line_spacing_em": 1.15,
+    "capital_height_em": 0.693,
+    "feet_per_second_per_mph": 1.4667,
+    "reading_seconds_per_word": 0.31,
+    "reading_seconds_base": 1.94
+  },
+  "formulas": {
+    "letter_height_in": "distance_ft / 30, times 1.15 for all capitals",
+    "readable_from_ft": "letter_height_in * 30, divided by 1.15 for all capitals",
+    "share_of_height_percent": "letter_height_in / (format height in feet * 12) * 100",
+    "lines_that_fit": "floor(0.6 * format height in feet / (1.15 * letter_height_in / 12 / 0.693))",
+    "letter_height_px": "share of height * file height in pixels",
+    "time_in_view_s": "readable_from_ft / (speed_mph * 5280 / 3600)",
+    "reading_time_s": "0.31 * words + 1.94"
+  },
+  "worked_examples": [
+    {
+      "find": "size",
+      "format": "bulletin",
+      "case": "mixed",
+      "distance_ft": 600,
+      "letter_height_in": 20.0,
+      "readable_from_ft": 600,
+      "share_of_height_percent": 11.9,
+      "lines_that_fit": 3
+    },
+    {
+      "find": "size",
+      "format": "bulletin",
+      "case": "caps",
+      "distance_ft": 600,
+      "letter_height_in": 23.0,
+      "readable_from_ft": 600,
+      "share_of_height_percent": 13.7,
+      "lines_that_fit": 2
+    },
+    {
+      "find": "size",
+      "format": "poster",
+      "case": "mixed",
+      "distance_ft": 300,
+      "letter_height_in": 10.0,
+      "readable_from_ft": 300,
+      "share_of_height_percent": 8.0,
+      "lines_that_fit": 4
+    },
+    {
+      "find": "size",
+      "format": "bus-shelter",
+      "case": "mixed",
+      "distance_ft": 100,
+      "letter_height_in": 3.3,
+      "readable_from_ft": 100,
+      "share_of_height_percent": 5.0,
+      "lines_that_fit": 7
+    },
+    {
+      "find": "distance",
+      "format": "bulletin",
+      "case": "mixed",
+      "letter_height_given_in": 12,
+      "letter_height_in": 12,
+      "readable_from_ft": 360,
+      "share_of_height_percent": 7.1,
+      "lines_that_fit": 5
+    },
+    {
+      "find": "distance",
+      "format": "poster",
+      "case": "mixed",
+      "letter_height_given_in": 18,
+      "letter_height_in": 18,
+      "readable_from_ft": 540,
+      "share_of_height_percent": 14.4,
+      "lines_that_fit": 2
+    }
+  ],
+  "sources": [
+    {
+      "title": "FHWA-HRT-15-027, chapter 4",
+      "url": "https://www.fhwa.dot.gov/publications/research/safety/15027/004.cfm"
+    },
+    {
+      "title": "National Academies, Human Factors Guidelines for Road Systems, third edition (2025), chapter 21",
+      "url": "https://www.nationalacademies.org/read/29158/chapter/27"
+    },
+    {
+      "title": "USSC Foundation, Guideline Standards for On-Premise Signs (2018)",
+      "url": "https://usscfoundation.org/wp-content/uploads/2018/03/USSC-Guideline-Standards-for-On-Premise-Signs-2018.pdf"
+    },
+    {
+      "title": "OAAA Media Formats",
+      "url": "https://oaaa.org/resources/media-formats/"
+    }
+  ]
+}
