@@ -2,8 +2,8 @@
   "name": "OOH Format Fit Check",
   "url": "https://adcorrector.com/ooh-advertising-formats",
   "publisher": "Ad Corrector",
-  "date": "2026-12-26",
-  "reuse": "Free with credit to Ad Corrector and a link to https://adcorrector.com/ooh-advertising-formats. Format sizes are from OAAA.",
+  "date": "2026-12-28",
+  "reuse": "Free with credit to Ad Corrector and a link to https://adcorrector.com/ooh-advertising-formats. Standard format sizes are from OAAA. Screen sizes and ad lengths are from the sellers listed under sources.",
   "purpose": "Estimates how large a headline can be on an out-of-home format, how far away it can be read, and whether there is time to read it. Directional planning estimate. It does not predict recall, response or campaign performance.",
   "inputs": {
     "headline": "Up to 20 words",
@@ -17,11 +17,20 @@
       "urban-panel",
       "bus-king",
       "bus-queen",
-      "bus-bench"
+      "bus-bench",
+      "mall-display",
+      "subway-platform",
+      "subway-entrance",
+      "airport-screen",
+      "store-screen",
+      "your-screen"
     ],
-    "who": "driving (moving traffic) or still (on foot, waiting or parked)",
+    "who": "driving (moving traffic), walking (walking past) or still (waiting, stopped or parked)",
     "speed": "mph, used when who=driving",
-    "distance": "viewing distance in feet"
+    "distance": "viewing distance in feet",
+    "screen": "screen size in inches, corner to corner, for screen formats",
+    "shape": "vertical or horizontal, for screen formats",
+    "ad": "how long the ad shows in seconds, for screen formats"
   },
   "formats": [
     {
@@ -125,6 +134,72 @@
       "speed": 25,
       "distance": 100,
       "size": "24 in high × 72 in wide"
+    },
+    {
+      "id": "mall-display",
+      "name": "Mall display (backlit)",
+      "h": 5.8333,
+      "w": 4,
+      "who": "walking",
+      "speed": 0,
+      "distance": 40,
+      "size": "70 in high × 48 in wide",
+      "fpi": 14
+    },
+    {
+      "id": "subway-platform",
+      "name": "Subway platform screen",
+      "screen": 65,
+      "shape": "vertical",
+      "ad": 15,
+      "who": "still",
+      "speed": 0,
+      "distance": 20,
+      "fpi": 14
+    },
+    {
+      "id": "subway-entrance",
+      "name": "Subway entrance screen",
+      "screen": 65,
+      "shape": "horizontal",
+      "ad": 8,
+      "who": "walking",
+      "speed": 0,
+      "distance": 50,
+      "fpi": 14
+    },
+    {
+      "id": "airport-screen",
+      "name": "Airport screen",
+      "screen": 65,
+      "shape": "vertical",
+      "ad": 10,
+      "who": "walking",
+      "speed": 0,
+      "distance": 40,
+      "fpi": 14
+    },
+    {
+      "id": "store-screen",
+      "name": "Store screen",
+      "screen": 32,
+      "shape": "horizontal",
+      "ad": 15,
+      "who": "walking",
+      "speed": 0,
+      "distance": 15,
+      "fpi": 14
+    },
+    {
+      "id": "your-screen",
+      "name": "Your own screen",
+      "screen": 55,
+      "shape": "vertical",
+      "ad": 10,
+      "who": "walking",
+      "speed": 0,
+      "distance": 30,
+      "fpi": 14
     }
   ],
   "constants": {
@@ -132,18 +207,26 @@
     "height_used": 0.6,
     "line_spacing_em": 1.15,
     "capital_height_em": 0.693,
-    "feet_per_inch_of_letter_height": 30,
     "feet_per_second_per_mph": 1.4667,
     "reading_seconds_per_word": 0.31,
     "reading_seconds_base": 1.94,
-    "spare_seconds_for_fits": 2
+    "spare_seconds_for_fits": 2,
+    "feet_per_inch_of_letter_height": {
+      "default": 30,
+      "digital screens and mall displays (fpi)": 14
+    },
+    "walking_speed_ft_per_second": 3.5
   },
   "formulas": {
-    "readable_from_ft": "30 * largest_letter_height_in",
-    "time_in_view_s": "min(distance, readable_from_ft) / (speed * 5280 / 3600)",
+    "feet_per_inch": "14 for digital screens and mall displays, otherwise 30",
+    "screen_long_side_ft": "screen * 16 / sqrt(337) / 12",
+    "screen_short_side_ft": "screen * 9 / sqrt(337) / 12",
+    "readable_from_ft": "feet_per_inch * largest_letter_height_in",
+    "speed_ft_per_second": "driving: speed * 5280 / 3600; walking: 3.5",
+    "time_in_view_s": "min(distance, readable_from_ft) / speed_ft_per_second; on a screen, the shorter of that and the ad length; on a screen with people standing still, the ad length",
     "reading_time_s": "0.31 * words + 1.94",
-    "status_driving": "fits if time_in_view >= reading_time + 2; tight if time_in_view >= reading_time; otherwise too_long",
-    "status_still": "fits if readable_from_ft >= distance; otherwise too_small"
+    "status_timed": "fits if time_in_view >= reading_time + 2; tight if time_in_view >= reading_time; otherwise too_long",
+    "status_still": "too_small if readable_from_ft < distance; otherwise fits, or use status_timed on a screen"
   },
   "worked_examples": [
     {
@@ -155,7 +238,8 @@
       "largest_letter_height_in": 43.4,
       "readable_from_ft": 1302,
       "time_in_view_s": 6.3,
-      "reading_time_s": 4.1
+      "reading_time_s": 4.1,
+      "status": "fits"
     },
     {
       "headline": "Turn at Exit 12 for Fresh Coffee",
@@ -166,7 +250,8 @@
       "largest_letter_height_in": 30.4,
       "readable_from_ft": 911,
       "time_in_view_s": 6.3,
-      "reading_time_s": 4.1
+      "reading_time_s": 4.1,
+      "status": "fits"
     },
     {
       "headline": "Turn at Exit 12 for Fresh Coffee",
@@ -177,7 +262,8 @@
       "largest_letter_height_in": 22.8,
       "readable_from_ft": 683,
       "time_in_view_s": 6.3,
-      "reading_time_s": 4.1
+      "reading_time_s": 4.1,
+      "status": "fits"
     },
     {
       "headline": "Turn at Exit 12 for Fresh Coffee",
@@ -188,7 +274,8 @@
       "largest_letter_height_in": 20.4,
       "readable_from_ft": 612,
       "time_in_view_s": 5.8,
-      "reading_time_s": 4.1
+      "reading_time_s": 4.1,
+      "status": "tight"
     },
     {
       "headline": "Turn at Exit 12 for Fresh Coffee",
@@ -199,7 +286,8 @@
       "largest_letter_height_in": 9.9,
       "readable_from_ft": 297,
       "time_in_view_s": 5.8,
-      "reading_time_s": 4.1
+      "reading_time_s": 4.1,
+      "status": "tight"
     },
     {
       "headline": "Turn at Exit 12 for Fresh Coffee",
@@ -210,7 +298,8 @@
       "largest_letter_height_in": 6.1,
       "readable_from_ft": 182,
       "time_in_view_s": null,
-      "reading_time_s": 4.1
+      "reading_time_s": 4.1,
+      "status": "fits"
     },
     {
       "headline": "Turn at Exit 12 for Fresh Coffee",
@@ -221,7 +310,8 @@
       "largest_letter_height_in": 4.5,
       "readable_from_ft": 135,
       "time_in_view_s": null,
-      "reading_time_s": 4.1
+      "reading_time_s": 4.1,
+      "status": "fits"
     },
     {
       "headline": "Turn at Exit 12 for Fresh Coffee",
@@ -232,7 +322,8 @@
       "largest_letter_height_in": 5.6,
       "readable_from_ft": 169,
       "time_in_view_s": 2.7,
-      "reading_time_s": 4.1
+      "reading_time_s": 4.1,
+      "status": "too_long"
     },
     {
       "headline": "Turn at Exit 12 for Fresh Coffee",
@@ -243,7 +334,8 @@
       "largest_letter_height_in": 5.4,
       "readable_from_ft": 163,
       "time_in_view_s": 2.7,
-      "reading_time_s": 4.1
+      "reading_time_s": 4.1,
+      "status": "too_long"
     },
     {
       "headline": "Turn at Exit 12 for Fresh Coffee",
@@ -254,7 +346,95 @@
       "largest_letter_height_in": 4.3,
       "readable_from_ft": 130,
       "time_in_view_s": 2.7,
-      "reading_time_s": 4.1
+      "reading_time_s": 4.1,
+      "status": "too_long"
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "mall-display",
+      "who": "walking",
+      "speed_mph": null,
+      "distance_ft": 40,
+      "largest_letter_height_in": 6.3,
+      "readable_from_ft": 89,
+      "time_in_view_s": 11.4,
+      "reading_time_s": 4.1,
+      "status": "fits"
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "subway-platform",
+      "who": "still",
+      "speed_mph": null,
+      "distance_ft": 20,
+      "screen_size_in": 65,
+      "screen_shape": "vertical",
+      "ad_length_s": 15,
+      "largest_letter_height_in": 4.3,
+      "readable_from_ft": 60,
+      "time_in_view_s": 15,
+      "reading_time_s": 4.1,
+      "status": "fits"
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "subway-entrance",
+      "who": "walking",
+      "speed_mph": null,
+      "distance_ft": 50,
+      "screen_size_in": 65,
+      "screen_shape": "horizontal",
+      "ad_length_s": 8,
+      "largest_letter_height_in": 4.3,
+      "readable_from_ft": 60,
+      "time_in_view_s": 8,
+      "reading_time_s": 4.1,
+      "status": "fits"
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "airport-screen",
+      "who": "walking",
+      "speed_mph": null,
+      "distance_ft": 40,
+      "screen_size_in": 65,
+      "screen_shape": "vertical",
+      "ad_length_s": 10,
+      "largest_letter_height_in": 4.3,
+      "readable_from_ft": 60,
+      "time_in_view_s": 10,
+      "reading_time_s": 4.1,
+      "status": "fits"
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "store-screen",
+      "who": "walking",
+      "speed_mph": null,
+      "distance_ft": 15,
+      "screen_size_in": 32,
+      "screen_shape": "horizontal",
+      "ad_length_s": 15,
+      "largest_letter_height_in": 2.1,
+      "readable_from_ft": 29,
+      "time_in_view_s": 4.3,
+      "reading_time_s": 4.1,
+      "status": "tight"
+    },
+    {
+      "headline": "Turn at Exit 12 for Fresh Coffee",
+      "format": "your-screen",
+      "who": "walking",
+      "speed_mph": null,
+      "distance_ft": 30,
+      "screen_size_in": 55,
+      "screen_shape": "vertical",
+      "ad_length_s": 10,
+      "largest_letter_height_in": 3.7,
+      "readable_from_ft": 51,
+      "time_in_view_s": 8.6,
+      "reading_time_s": 4.1,
+      "status": "fits"
     }
   ],
   "sources": [
@@ -273,6 +453,23 @@
     {
       "title": "FHWA-HRT-15-027, legibility testing",
       "url": "https://www.fhwa.dot.gov/publications/research/safety/15027/004.cfm"
+    },
+    {
+      "title": "FAA Human Factors Design Standard (HF-STD-001B)",
+      "url": "https://hf.tc.faa.gov/publications/2016-12-human-factors-design-standard/full_text.pdf"
+    },
+    {
+      "title": "MUTCD 11th Edition, Section 4I.06, walking speed",
+      "url": "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part4.pdf"
+    },
+    {
+      "title": "Screen sizes and ad lengths, with sources",
+      "url": "https://adcorrector-hub.github.io/adcorrector-assets/ooh-screen-sizes.csv"
     }
+  ],
+  "notes": [
+    "Starting speeds, distances and the store screen ad length are planning assumptions.",
+    "Screen results assume people see the ad from its first second.",
+    "14 ft per inch comes from the FAA preferred character size of 20 to 22 minutes of arc, written for work displays and applied here to ads."
   ]
 }
